@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>臨床營養最新指引速查平台 | Clinical Nutrition Guidelines Hub</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-title-wrap">
+          <div class="brand-title-row">
+            <h1 class="brand-title">臨床營養最新指引</h1>
+            <span class="brand-badge">CLINICAL NUTRITION / 2026</span>
+          </div>
+          <p class="brand-subtitle">臨床營養師速查手冊｜熱量蛋白劑量 · 實證迷思辨析 · 跨學會並排對照 · 台灣本土指引</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-wrapper">
+          <div class="search-input-box">
+            <span id="searchIcon" class="search-icon" aria-hidden="true"></span>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="搜尋疾病、中英縮寫或關鍵字（如 AKI、ERAS、GLP-1、限鈉、BCAA）..."
+              autocomplete="off"
+              aria-label="搜尋臨床營養指引"
+            />
+            <button id="searchClearBtn" type="button" class="search-clear-btn" aria-label="清除搜尋"></button>
+          </div>
+          <div id="searchDropdown" class="search-dropdown" role="listbox" aria-label="搜尋結果"></div>
+        </div>
+
+        <button id="recentFilterBtn" type="button" class="filter-recent-btn" aria-pressed="false" title="僅篩選 2025 至 2026 年發布或更新之指引">
+          <span>僅看 2025–2026 更新</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="quickChipsBar" class="quick-chips-bar">
+      <div class="quick-chips-inner">
+        <span class="quick-chips-label">熱搜縮寫：</span>
+        <button type="button" class="quick-chip" data-quick-query="AKI">AKI / AKD</button>
+        <button type="button" class="quick-chip" data-quick-query="CRRT">CRRT</button>
+        <button type="button" class="quick-chip" data-quick-query="ERAS">外科 ERAS</button>
+        <button type="button" class="quick-chip" data-quick-query="GLP-1">GLP-1 防肌少</button>
+        <button type="button" class="quick-chip" data-quick-query="限鈉">心衰限鈉變革</button>
+        <button type="button" class="quick-chip" data-quick-query="BCAA">肝硬化 BCAA / LES</button>
+        <button type="button" class="quick-chip" data-quick-query="低微生物">HSCT 食品安全</button>
+        <button type="button" class="quick-chip" data-quick-query="Glutamine">重症 Glutamine</button>
+        <button type="button" class="quick-chip" data-quick-query="PERT">胰臟炎 PERT</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="行動版科別導覽"></nav>
+
+  <div class="app-shell">
+    <aside id="sidebarNav" class="sidebar" aria-label="臨床領域側邊導覽"></aside>
+    <div id="mainScrollPane" class="main-scroll-pane">
+      <main id="mainContainer" class="main-content"></main>
+      <footer class="app-footer">
+        <p><strong>臨床營養最新指引速查平台（Clinical Nutrition Guidelines Hub）</strong>｜整合 ESPEN、ASPEN、KDIGO、KDOQI、ADA、ESC、AHA/ACC、ACG、EBMT 及台灣各大專科醫學會公開實證指引（更新至 2026 年 12 月）。</p>
+        <p>免責聲明：本工具僅供臨床營養師與醫療專業人員快速查閱實證摘要使用，實際營養處方仍須依據病患當下生命徵象、檢驗數值、器官功能及醫院臨床團隊規範個別化調整。</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Structured Domain Data (file:// offline compatible) -->
+  <script src="data/domains/endocrine-metabolic.js"></script>
+  <script src="data/domains/nephrology.js"></script>
+  <script src="data/domains/cardiology.js"></script>
+  <script src="data/domains/gi-hepatology.js"></script>
+  <script src="data/domains/transplantation.js"></script>
+  <script src="data/domains/critical-care.js"></script>
+  <script src="data/monthly-updates.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/icons.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/renderers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
