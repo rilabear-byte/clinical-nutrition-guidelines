@@ -7,7 +7,7 @@
     activeDomainId: domains[0] ? domains[0].id : null,
     activeDiseaseId: domains[0] && domains[0].diseases[0] ? domains[0].diseases[0].id : null,
     activeView: "dashboard", // "dashboard" | "matrix"
-    onlyRecent: false, // filter 2025-2026 only
+    onlyRecent: false, // filter 2025-2027 only
     watchMonth: monthlyData.months && monthlyData.months[0] ? monthlyData.months[0].month : "",
     watchRegion: "all", // "all" | "international" | "taiwan"
     searchQuery: "",
@@ -30,8 +30,22 @@
     if (window.innerWidth >= 1024 && els.mainScrollPane) {
       els.mainScrollPane.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const header = document.querySelector(".app-header");
+      const headerHeight = header ? header.offsetHeight : 0;
+      const targetTop = window.scrollY > headerHeight ? headerHeight : 0;
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
     }
+  }
+
+  function centerActiveMobilePills() {
+    if (window.innerWidth >= 1024 || !els.mobileNav) return;
+    [".mobile-domain-row", ".mobile-disease-row"].forEach(selector => {
+      const row = els.mobileNav.querySelector(selector);
+      const pill = row ? row.querySelector(".pill-btn.active") : null;
+      if (row && pill) {
+        row.scrollLeft = Math.max(0, pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2);
+      }
+    });
   }
 
   function findDiseaseAndDomain(diseaseId) {
@@ -75,6 +89,7 @@
       state.activeDiseaseId,
       state.onlyRecent
     );
+    centerActiveMobilePills();
 
     if (state.activeMode === "monthly-watch") {
       els.mainContainer.innerHTML = window.AppRenderers.renderMonthlyWatchView(

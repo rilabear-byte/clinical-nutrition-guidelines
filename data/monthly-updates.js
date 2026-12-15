@@ -1,5 +1,5 @@
 window.CLINICAL_MONTHLY_UPDATES = {
-  lastChecked: "2026-12-12",
+  lastChecked: "2026-12-15",
   watchSources: [
     {
       name: "ESPEN Guidelines",
@@ -22,7 +22,7 @@ window.CLINICAL_MONTHLY_UPDATES = {
     {
       name: "ADA Standards of Care",
       region: "international",
-      focus: "每年 12 月改版之糖尿病與肥胖 MNT 標準 (2026)",
+      focus: "每年 12 月改版之糖尿病與肥胖 MNT 標準 (2027)",
       url: "https://diabetesjournals.org/care"
     },
     {
@@ -96,8 +96,21 @@ window.CLINICAL_MONTHLY_UPDATES = {
     {
       month: "2026-12",
       label: "2026 年 12 月（最新基準盤點）",
-      summary: "彙整截至 2026 年 12 月國際學會與台灣本土學會最近期（2024–2026）已生效或更新之重大臨床營養指引動態。",
+      summary: "彙整截至 2026 年 12 月國際學會與台灣本土學會最近期（2024–2027）已生效或更新之重大臨床營養指引動態（含 2026/12/14 最新發布之 ADA 2027）。",
       items: [
+        {
+          id: "ada-soc-2027",
+          region: "international",
+          society: "ADA 美國糖尿病學會",
+          publishedPeriod: "2027 版（2026/12/14 發布）",
+          title: "Standards of Care in Diabetes—2027",
+          domainName: "內分泌與代謝",
+          linkedDiseaseId: "diabetes-mnt",
+          impactLevel: "major",
+          keyChange: "明確建議減少加工與超加工食品、紅肉及含糖飲，並倡議營養師 MNT 納入保險給付；高齡成人（無未透析 CKD）蛋白建議擴大為 0.8–1.2 g/kg/day；認可 GMI 作為 HbA1c 替代指標並首納 TITR（70–140 mg/dL，輔助指標）；住院血糖 <100 mg/dL 即須調整降糖；下修雙藥降壓門檻至 ≥140/90 mmHg 並導入 PREVENT 與 apoB / non-HDL-C 目標。",
+          nutritionAction: "衛教以原型食物取代超加工食品，高齡糖友蛋白給足 0.8–1.2 g/kg/day（未透析 DKD 維持 0.8 g/kg），減重目標 5–7% 起步搭配腰圍／肌肉量追蹤，並結合 CGM（GMI / TITR）優化臨床調整。",
+          url: "https://doi.org/10.2337/dc27-SREV"
+        },
         {
           id: "esc-hf-2026",
           region: "international",
@@ -136,19 +149,6 @@ window.CLINICAL_MONTHLY_UPDATES = {
           keyChange: "專章細化第 1 型糖尿病成人之營養、體重管理、CGM 趨勢配合運動進食策略，並對齊國際共病照護標準。",
           nutritionAction: "衛教第 1 型糖友配合 CGM 趨勢調整運動前後 15–30 g 碳水補給，精進碳水計算與生病日照護。",
           url: "https://www.endo-dm.org.tw/"
-        },
-        {
-          id: "ada-soc-2026",
-          region: "international",
-          society: "ADA 美國糖尿病學會",
-          publishedPeriod: "2026 版（2025/12 發布）",
-          title: "Standards of Care in Diabetes—2026",
-          domainName: "內分泌與代謝",
-          linkedDiseaseId: "diabetes-mnt",
-          impactLevel: "major",
-          keyChange: "正式肯定地中海飲食與較低碳水飲食兼具「預防及管理 T2D」實證；首度支持 T1D 合併肥胖者謹慎評估 GLP-1 或代謝手術；加強 GLP-1 用藥期間營養不足監測。",
-          nutritionAction: "使用 GLP-1 / SGLT2i 患者須定期檢視蛋白與微量營養素缺口，並嚴防極端生酮併用 SGLT2i 引發正常血糖酮酸中毒。",
-          url: "https://doi.org/10.2337/dc26-S005"
         },
         {
           id: "espen-surgery-2025",

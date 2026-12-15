@@ -10,7 +10,8 @@ window.AppRenderers = (function () {
   }
 
   function yearTagHtml(year) {
-    if (year >= 2026) return `<span class="year-tag year-tag-2026">2026</span>`;
+    if (year >= 2027) return `<span class="year-tag year-tag-2027">${esc(year)}</span>`;
+    if (year === 2026) return `<span class="year-tag year-tag-2026">2026</span>`;
     if (year === 2025) return `<span class="year-tag year-tag-2025">2025</span>`;
     if (year === 2024) return `<span class="year-tag year-tag-2024">2024</span>`;
     return `<span class="year-tag year-tag-older">${esc(year)}</span>`;
@@ -114,6 +115,14 @@ window.AppRenderers = (function () {
     `;
   }
 
+  function renderHighlightItem(text) {
+    const match = String(text || "").match(/^【([^】]+)】\s*(.*)$/);
+    if (match) {
+      return `<li><span class="highlight-lead">${esc(match[1])}</span><span class="highlight-text">${esc(match[2])}</span></li>`;
+    }
+    return `<li>${esc(text)}</li>`;
+  }
+
   function renderDiseaseHero(disease, domain, activeView) {
     const isRecent = disease.latestUpdateYear >= 2025;
 
@@ -142,7 +151,7 @@ window.AppRenderers = (function () {
           <div class="highlights-box">
             <h3 class="highlights-title">最新指引核心重點與改版變革（截至 ${esc(disease.latestUpdateYear)}）</h3>
             <ul class="highlights-list">
-              ${disease.updateHighlights.map(h => `<li>${esc(h)}</li>`).join("")}
+              ${disease.updateHighlights.map(renderHighlightItem).join("")}
             </ul>
           </div>
         ` : ""}
